@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Ejemplo de objeto</title>
+    </head>
+    <body>
+    <div>
+        <label>Nombre: </label>
+        <input id="nombre" type="text" placeholder="Ingrese nombre del estadio"><br><br>
+
+        <label>Aforo: </label>
+        <input id="aforo" type="number" placeholder="Ingrese aforo"><br><br>
+
+        <label>País: </label>
+        <input id="pais" type="text" placeholder="Ingrese país"><br><br>
+
+        <button onclick="objeto();">Ejecutar</button>
+    </div>
+
+    <p id="resultado"></p>
+
+    <script>
+        function objeto() {
+            // Crear objeto con valores ingresados
+            let estadio1 = {
+                nombre: document.getElementById("nombre").value,
+                aforo: document.getElementById("aforo").value,
+                pais: document.getElementById("pais").value
+            };
+
+            // Mostrar en consola
+            console.log(`Estadio: ${estadio1.nombre} - Aforo: ${estadio1.aforo} - País: ${estadio1.pais}`);
+
+            // Mostrar en la página
+            document.getElementById("resultado").textContent =
+                `Estadio: ${estadio1.nombre} - Aforo: ${estadio1.aforo} - País: ${estadio1.pais}`;
+        }
+    </script>
+</body>
+</html>

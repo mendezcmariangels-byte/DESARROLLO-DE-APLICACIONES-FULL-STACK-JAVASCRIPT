@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Ejemplo de contador</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./css/style.css">
+    </head>
+    <body>
+        <header class="w-100">
+        <div class="bg-primary text-white py-4 shadow-sm">
+            <div class="container text-center">
+                <h1 class="mb-0 fw-semibold">Registro de Contador</h1>
+            </div>
+        </div>
+    </header>
+    <section class="py-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-body text-center">
+            <!-- Resultado centrado -->
+            <h1 id="resultado" class="form-label">0</h1>
+
+            <!-- Botones centrados -->
+            <div class="btn-group-custom">
+                <button class="btn btn-light" onclick="aumentar();">Aumentar</button>
+                <button class="btn btn-dark" onclick="disminuir();">Disminuir</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="w-100">
+        <div class="bg-dark text-light py-3 mt-4">
+            <div class="container text-center">
+                <p class="mb-0">Desarrollado por Zoekstillo</p>
+            </div>
+            </div>
+        </footer> 
+    <script src="./js/contador.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>     
+    </body>
+</html>

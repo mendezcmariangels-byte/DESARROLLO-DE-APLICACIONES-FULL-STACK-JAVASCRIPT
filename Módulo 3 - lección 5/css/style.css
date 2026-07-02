@@ -1,0 +1,39 @@
+        body {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        section {
+            max-width: 500px;
+            width: 100%;
+            }
+
+        .btn-group-custom {
+            display: flex;
+            justify-content: center;
+            gap: 15px; /* espacio entre botones */
+            margin-top: 15px;
+            
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+            justify-content: center;
+        }
+
+        .card-body {
+            background: #adc5e7;
+            color: black;
+            border-radius: 12px;
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }

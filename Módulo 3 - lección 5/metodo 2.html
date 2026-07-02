@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Ejemplo de objeto</title>
+    </head>
+    <body>
+        <div>
+            <label>Nombre: </label>
+            <input id="nombre" type="text" placeholder="Ingrese nombre de la persona"><br><br>
+
+            <label>Edad: </label>
+            <input id="edad" type="number" placeholder="Ingrese edad"><br><br>
+
+            <label>Ciudad: </label>
+            <input id="ciudad" type="text" placeholder="Ingrese ciudad "><br><br>
+
+            <button onclick="metodos();">Ejecutar</button>
+        </div>
+
+        <p id="resultado"></p>
+
+        <script>
+            function metodos() {
+            // Crear objeto con valores ingresados
+            let persona = {
+                nombre: document.getElementById("nombre").value,
+                edad: document.getElementById("edad").value,
+                ciudad: document.getElementById("ciudad").value
+            };
+            // Muestra un arreglo con los nombres de las propiedades del objeto
+            console.log(Object.keys(persona));
+
+            // Muestra un arreglo con los valores de las propiedades del objeto
+            console.log(Object.values(persona));    
+
+            // Crea una matriz con los pares clave-valor del objeto
+            console.log(Object.entries(persona));
+
+
+            // Mostrar en consola
+            console.log(`Persona: ${persona.nombre} - Edad: ${persona.edad} - Ciudad: ${persona.ciudad}`);
+
+            // Mostrar en la página
+            document.getElementById("resultado").textContent =
+                `Persona: ${persona.nombre} - Edad: ${persona.edad} - Ciudad: ${persona.ciudad}`;
+
+            // Crea un nuevo objeto a partir de otro objeto existente, agregando nuevas propiedades
+            let profesional = Object.assign({}, persona, {profesion: "Desarrollador"});
+            
+            console.log(profesional);
+
+            // Crea un nuevo objeto clon del objeto original
+                let otraPersona =  Object.create(persona);
+                otraPersona.nombre = "Ana";
+                console.log(otraPersona.nombre);
+
+            // Bloquea el cambio de valor de las propiedades del objeto    
+                Object.freeze(persona);
+                persona.nombre = "Carlos";
+                console.log(persona.nombre);
+
+            // Bloquea la adición de nuevas propiedades al objeto, pero permite modificar las propiedades existentes
+                Object.seal(persona);
+                persona.email = "ana@gmail.com";
+                console.log(persona);
+            };    
+        </script>
+    </body>
+</html>

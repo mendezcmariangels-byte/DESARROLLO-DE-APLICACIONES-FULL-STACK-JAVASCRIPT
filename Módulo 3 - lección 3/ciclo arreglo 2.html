@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Ejemplo de ciclo</title>
+    </head>
+    <body>
+        <button onclick="recorrer();">Ejecutar</button>
+        <script>
+            function recorrer() {
+                let i;
+
+                let colores = [];
+
+                colores.push(`Blanco`);
+                colores.push(`Azul`);
+                colores.push(`Rojo`);
+                colores.push(`Amarillo`);
+                colores.push(`Naranjo`);
+                colores.push(`Café`);
+                colores.push(`Morado`);
+                colores.push(`Gris`);
+                colores.push(`Negro`);
+                colores.push(`Verde`);
+                colores.push(`Celeste`);
+
+                // Método que elimina el último elemento del arreglo
+                colores.pop()
+
+                // Método que elimina un elemneto en una posición específica, hay que definir la posición y la cantidad de elementos a eliminar
+                colores.splice(5, 1);
+
+                //Método que devuelve posición de un elemento si existe en el arreglo
+                console.log(colores.indexOf(`Gris`));
+
+                colores.splice(colores.indexOf(`Gris`),1);
+                
+                // Ciclo que recorre los elementos de un arreglo
+                for(let color of colores) {
+                    console.log(color);
+                }
+               
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Saludo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa; /* Fondo gris claro */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Centrar verticalmente */
+        }
+        .card {
+            max-width: 400px; /* No ocupar toda la página */
+            width: 100%;
+        }
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            color: #fff;
+        }
+        .card-body {
+            background: linear-gradient(135deg, #007bff, #0056b3); /* Degradado azul */
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+   <div class="card shadow-lg border-0">
+     <div class="card-body">
+        <div class="mb-3">
+             <label class="form-label text-white">Nombre:</label>
+             <input class="form-control" id="nombre" type="text" placeholder="Ingrese su nombre">
+        </div>
+        <div class="text-center">
+            <!-- Botón -->
+            <button class="btn btn-light px-4 mb-3" id="saludar" onclick="saludo();">Saludar</button>
+        </div>
+        <!-- Resultado -->
+        <div id="resultado"></div>
+     </div>
+   </div>
+
+    <script>
+        function saludo() {
+            let nombre = document.getElementById("nombre").value;
+
+            if (nombre) {
+                document.getElementById("resultado").textContent = `Buen día ${nombre}`;
+            } else {
+                document.getElementById("resultado").textContent = `Buenos días estimado visitante`;
+            }
+        }
+    </script>
+</body>
+</html>

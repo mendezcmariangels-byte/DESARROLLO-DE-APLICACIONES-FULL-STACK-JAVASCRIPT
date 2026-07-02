@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Callbacks en JavaScript</title>
+    </head>
+    <body>
+        <h1>Ejercicio de Callbacks</h1>
+        <button onclick="generarnum();">Ejecutar</button>
+        <script>
+            function generarnum() {
+                console.log("Generando número aleatorio...");
+                let promise = new Promise(function(resolve, reject) { 
+                    setTimeout(function() {
+                        let numero = Math.random();
+                        if (numero>= 0.5) {
+                            resolve("Exacto");
+                        } else {
+                            reject("Error");
+                        }
+                    }, 1000);
+                });
+                promise.then(function(mensaje) {
+                    console.log(mensaje);
+                })
+                .catch(function(error){ 
+                    console.log(error);
+                }); 
+                
+            }
+            
+        </script>
+    </body>
+</html>

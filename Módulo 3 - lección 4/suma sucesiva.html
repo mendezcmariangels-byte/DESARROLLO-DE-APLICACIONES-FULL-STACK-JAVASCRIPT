@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Suma sucesiva</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa; /* Fondo gris claro */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Centrar verticalmente */
+        }
+        .card {
+            max-width: 400px; /* No ocupar toda la página */
+            width: 100%;
+        }
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            color: #fff;
+        }
+        .card-body {
+            background: linear-gradient(135deg, #007bff, #0056b3); /* Degradado azul */
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+   <div class="card shadow-lg border-0">
+     <div class="card-body">
+        <div class="mb-3">
+             <label class="form-label text-white">Primer número:</label>
+             <input class="form-control" id="num1" type="text" placeholder="Ingrese primer número">
+        </div>
+        <div class="mb-3">
+             <label class="form-label text-white">Segundo número:</label>
+             <input class="form-control" id="num2" type="text" placeholder="Ingrese segundo número">
+        </div>
+        <div class="text-center">
+            <!-- Botón -->
+            <button class="btn btn-light px-4 mb-3" id="resolver" onclick="multiplicar();">Resolver</button>
+        </div>    
+        <div id="detalle"></div>
+        <div id="resultado"></div>
+     </div>
+   </div>
+
+    <script>
+        function multiplicar() {
+            let a = parseInt(document.getElementById("num1").value) || 0;
+            let b = parseInt(document.getElementById("num2").value) || 0;
+
+            let resultado = 0;
+            let detalle = "";
+
+            // Sumar 'b' tantas veces como indique 'a'
+            for (let i = 0; i < a; i++) {
+                resultado += b;
+                detalle += b;
+                if (i < a - 1) {
+                    detalle += " + ";
+                }
+            }
+
+            // Mostrar resultados en la página
+            document.getElementById("detalle").textContent = `${a} x ${b} = ${detalle}`;
+            document.getElementById("resultado").textContent = `Resultado final: ${resultado}`;
+        }
+    </script>
+</body>
+</html>

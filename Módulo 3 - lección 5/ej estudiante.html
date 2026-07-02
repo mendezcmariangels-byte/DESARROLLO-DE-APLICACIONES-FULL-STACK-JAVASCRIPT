@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Gestión de estudiantes</title>
+    </head>
+    <body>
+        <div>
+            <label>Nombre: </label>
+            <input id="nombre" type="text" placeholder="Ingrese nombre de la persona"><br><br>
+
+            <label>Edad: </label>
+            <input id="edad" type="number" placeholder="Ingrese edad"><br><br>
+
+            <label>Curso: </label>
+            <input id="curso" type="text" placeholder="Ingrese curso "><br><br>
+
+            <button onclick="metodos();">Ejecutar</button>
+        </div>
+
+        <p id="resultado"></p>
+
+        <script>
+            function metodos() {
+            // Crear objeto con valores ingresados
+            let estudiante = {
+                nombre: document.getElementById("nombre").value,
+                edad: document.getElementById("edad").value,
+                curso: document.getElementById("curso").value
+            };
+            // Muestra un arreglo con los nombres de las propiedades del objeto
+            console.log(Object.keys(estudiante));
+
+            // Muestra un arreglo con los valores de las propiedades del objeto
+            console.log(Object.values(estudiante));    
+
+            // Crea una matriz con los pares clave-valor del objeto
+            console.log(Object.entries(estudiante));
+
+
+            // Mostrar en consola
+            console.log(`Estudiante: ${estudiante.nombre} - Edad: ${estudiante.edad} - Curso: ${estudiante.curso}`);
+
+            // Mostrar en la página
+            document.getElementById("resultado").textContent =
+                `Estudiante: ${estudiante.nombre} - Edad: ${estudiante.edad} - Curso: ${estudiante.curso}`;
+
+            // Crea un nuevo objeto a partir de otro objeto existente, agregando nuevas propiedades
+            let promedio = Object.assign({}, estudiante, {promedio: 8.5});
+            
+            console.log(promedio);
+
+            // Crea un nuevo objeto clon del objeto original
+                let alumnoPremium = Object.create(estudiante);
+                alumnoPremium.beneficio = "Acceso a biblioteca digital";
+                console.log("Alumno Premium:", alumnoPremium);;
+
+            // Bloquea la adición de nuevas propiedades al objeto, pero permite modificar las propiedades existentes
+                Object.seal(estudiante);
+                estudiante.nombre = "Juan";
+                console.log("Nombre nuevo estudiante:", estudiante.nombre);
+
+                estudiante.email = "juan@gmail.com";
+                console.log("Correo de estudiante:", estudiante.email);
+                
+            // Crear un Objeto configuracion academia y bloquearlo con freeze
+
+                let configuracionAcademia= {
+                    nombre: "Academia de Programación",
+                    ubicacion: "Santiago",
+                    cursos: ["JavaScript", "Python", "Java"]
+                };
+
+               console.log(Object.entries(configuracionAcademia));
+
+            // Bloquea el cambio de valor de las propiedades del objeto    
+                Object.freeze(configuracionAcademia);
+                configuracionAcademia.nombre = "Aiep";
+                console.log(configuracionAcademia.nombre);
+            
+            };    
+        </script>
+    </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>API con Bootstrap</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./css/style.css">
+    </head>
+    <body>
+        <div class="container mt-3">
+            <h1>Últimos 6 sismos reportados</h1>
+            <button class="btn btn-primary mb-3" onclick="cargarultimossismos()">
+                Cargar 
+            </button>
+            <div id="contenedor"></div>
+        </div>
+        <script>
+            function cargarultimossismos() {
+                const url = "https://api.gael.cloud/general/public/sismos";
+                const contenedor = document.getElementById("contenedor");
+                contenedor.innerHTML = "";
+                fetch(url)
+                    .then(resp => resp.json())
+                    .then(data => {
+                        data.slice(0, 6).forEach(sismo => {
+                            contenedor.innerHTML += `
+                                <div class="col-md-6 mb-3 ">
+                                    <div class="card shadow-lg">
+                                    <div class="card-body">
+                                    <h5 class="card-title">Fecha: ${sismo.Fecha}</h5>
+                                    <p class="card-text">
+                                    <strong>Magnitud:</strong> ${sismo.Magnitud}<br>
+                                    <strong>Ubicación:</strong> ${sismo.RefGeografica}<br>
+                                    <strong>Profundidad:</strong> ${sismo.Profundidad} km
+                                    </p>
+                                </div>
+                                </div>
+                            `;
+                        });
+                    })
+                    .catch(error => {
+                        alert("Error al cargar los datos");
+                    });
+            }
+        </script>
+    </body>
+</html>
